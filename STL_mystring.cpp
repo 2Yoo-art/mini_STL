@@ -89,7 +89,7 @@ public:
 		return res;
 	}
 
-	//构析函数  对象销毁的时候自动销毁
+	//析构函数  对象销毁的时候自动销毁
 	~my_string(){
 		delete[] data;
 	}

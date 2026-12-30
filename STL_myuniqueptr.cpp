@@ -34,7 +34,7 @@ public:
 		return *this;
 	}
 
-	//构析函数
+	//析构函数
 	~my_uniqueptr(){
 		delete ptr;
 	}

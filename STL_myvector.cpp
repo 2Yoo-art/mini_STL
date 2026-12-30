@@ -16,9 +16,9 @@ public:
 	//构造函数，初始化，比赋值效率高
 	my_vector():data(nullptr),sz(0),cap(0) {}
 
-	//构析函数
+	//析构函数
 	~my_vector(){
-		//如果是string这种类型，要逐个调用它的构析函数
+		//如果是string这种类型，要逐个调用它的析构函数
 		for(size_t i = 0;i < sz;++i){
 			data[i].~T();
 		}
@@ -67,9 +67,9 @@ public:
 	//移动拷贝
 	my_vector& operator=(my_vector&& other) noexcept{
 		if(this != &other){
-			//手动构析所有元素，然后释放内存
+			//手动析构所有元素，然后释放内存
 			for(size_t i = 0;i < sz;++i) data[i].~T();
-			//只归还内存，不需要二次构析
+			//只归还内存，不需要二次析构
 			operator delete(data);
 			data = other.data;
 			sz = other.sz;
